@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive College History and Courses Quiz">
+    <title>College Knowledge Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header role="banner">
+        <div class="container">
+            <h1>College Knowledge Quiz</h1>
+            <p class="subtitle">Test Your Knowledge of Our College History & Courses</p>
+        </div>
+    </header>
+
+    <!-- Main Quiz Container -->
+    <main role="main" class="container">
+        <!-- Welcome Screen -->
+        <section id="welcome-screen" class="screen active" aria-label="Welcome Screen">
+            <div class="welcome-content">
+                <h2>Welcome to the Quiz!</h2>
+                <p>This quiz contains 10 questions about our college's history and courses.</p>
+                <ul class="quiz-info">
+                    <li>📚 10 Multiple Choice Questions</li>
+                    <li>⏱️ Optional Timer Mode</li>
+                    <li>🎯 Instant Feedback</li>
+                    <li>🏆 Track Your Score</li>
+                </ul>
+                <div class="timer-option">
+                    <label for="timer-toggle">
+                        <input type="checkbox" id="timer-toggle" aria-label="Enable timer">
+                        Enable Timer (30 seconds per question)
+                    </label>
+                </div>
+                <button id="start-btn" class="btn btn-primary" aria-label="Start Quiz">Start Quiz</button>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen" aria-label="Quiz Screen">
+            <!-- Progress Bar -->
+            <div class="progress-container" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" id="progress-bar"></div>
+                <span class="progress-text" id="progress-text">Question 1 of 10</span>
+            </div>
+
+            <!-- Timer Display -->
+            <div id="timer-display" class="timer-display hidden" aria-live="polite">
+                <span class="timer-icon">⏱️</span>
+                <span id="timer-text">30</span>
+            </div>
+
+            <!-- Question Card -->
+            <article class="question-card" id="question-card">
+                <h2 class="question-text" id="question-text"></h2>
+                
+                <!-- Options Container -->
+                <div class="options-container" id="options-container" role="radiogroup" aria-labelledby="question-text">
+                    <!-- Options will be dynamically inserted here -->
+                </div>
+
+                <!-- Feedback Section -->
+                <div id="feedback" class="feedback hidden" role="alert" aria-live="assertive">
+                    <p class="feedback-message" id="feedback-message"></p>
+                    <p class="feedback-explanation" id="feedback-explanation"></p>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="button-group">
+                    <button id="submit-btn" class="btn btn-primary" aria-label="Submit Answer">Submit Answer</button>
+                    <button id="next-btn" class="btn btn-secondary hidden" aria-label="Next Question">Next Question</button>
+                </div>
+            </article>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="screen" aria-label="Results Screen">
+            <div class="results-content">
+                <h2>Quiz Completed! 🎉</h2>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <svg class="score-ring" width="200" height="200">
+                            <circle class="score-ring-bg" cx="100" cy="100" r="90"></circle>
+                            <circle class="score-ring-fill" id="score-ring-fill" cx="100" cy="100" r="90"></circle>
+                        </svg>
+                        <div class="score-text">
+                            <span id="score-percentage">0%</span>
+                            <p id="score-fraction">0/10</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="performance-message" id="performance-message"></p>
+                
+                <!-- Results Summary -->
+                <div class="results-summary" id="results-summary">
+                    <!-- Detailed results will be inserted here -->
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="button-group">
+                    <button id="retake-btn" class="btn btn-primary" aria-label="Retake Quiz">Retake Quiz</button>
+                    <button id="share-btn" class="btn btn-secondary" aria-label="Share Results">Share Results</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel (Hidden by default) -->
+        <section id="admin-panel" class="admin-panel hidden" aria-label="Admin Panel">
+            <h3>Admin Panel - Question Management</h3>
+            <button id="admin-close" class="btn-close" aria-label="Close Admin Panel">×</button>
+            <div class="admin-content">
+                <p><em>Questions are managed through the questions.csv file</em></p>
+                <p>Current Questions: <span id="question-count">10</span></p>
+                <button id="download-csv" class="btn btn-secondary">Download Questions CSV</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer role="contentinfo">
+        <div class="container">
+            <p>&copy; 2024 College Knowledge Quiz. All rights reserved.</p>
+            <button id="admin-access" class="admin-link" aria-label="Admin Access">Admin</button>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
